@@ -1,0 +1,478 @@
+\documentclass[12pt,a4paper]{article}
+
+% Kodowanie i język polski
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+
+% Układ strony i formatowanie
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{ulem}
+\usepackage{csquotes}
+
+% Matematyka, grafika, linki i kod
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!70!black,
+  citecolor=blue!60!black,
+  pdftitle={Markdown, Colab i GitHub},
+  pdfauthor={Milena Chorzewska}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\renewcommand{\arraystretch}{1.35}
+\setlist[itemize]{leftmargin=2em}
+\setlist[enumerate]{leftmargin=2.2em}
+
+\definecolor{codebg}{RGB}{245,247,249}
+\definecolor{codeframe}{RGB}{210,215,220}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  literate=
+    {ą}{{\k{a}}}1 {ć}{{\'c}}1 {ę}{{\k{e}}}1 {ł}{{\l{}}}1
+    {ń}{{\'n}}1 {ó}{{\'o}}1 {ś}{{\'s}}1 {ź}{{\'z}}1 {ż}{{\.z}}1
+    {Ą}{{\k{A}}}1 {Ć}{{\'C}}1 {Ę}{{\k{E}}}1 {Ł}{{\L{}}}1
+    {Ń}{{\'N}}1 {Ó}{{\'O}}1 {Ś}{{\'S}}1 {Ź}{{\'Z}}1 {Ż}{{\.Z}}1
+}
+
+\newcommand{\sourcecode}{\par\medskip\noindent\textbf{Źródło:}\par\smallskip}
+\newcommand{\effect}{\par\smallskip\textbf{Efekt:}\par\smallskip}
+\newcommand{\checkboxchecked}{\(\boxtimes\)}
+\newcommand{\checkboxempty}{\(\square\)}
+
+\title{Markdown, Colab i GitHub}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Na początek poznamy trzy narzędzia, które rozwiązują trzy różne problemy:
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|>{\bfseries}p{0.24\textwidth}|X|}
+\hline
+Narzędzie & Do czego służy? \\
+\hline
+Markdown & do prostego zapisywania uporządkowanego tekstu, dokumentacji i raportów \\
+\hline
+Google Colab & do łączenia tekstu, kodu, obliczeń i wyników w jednym notebooku \\
+\hline
+GitHub & do przechowywania projektu, śledzenia zmian i współpracy \\
+\hline
+\end{tabularx}
+\end{table}
+
+Te trzy elementy bardzo dobrze ze sobą współpracują. Podstawą wszędzie jest przygotowanie opisu w kodzie Markdown. Do tego dochodzić będą obliczenia w Colabie, a następnie przechowanie źródła i wyników w repozytorium GitHub.
+
+\section{Markdown}
+\subsection{Co to jest Markdown?}
+
+\textbf{Markdown} to prosty język znaczników służący do formatowania zwykłego tekstu.
+Najczęściej zapisujemy go w plikach z rozszerzeniem \texttt{.md}.
+
+Przykłady:
+\begin{itemize}
+  \item \texttt{README.md},
+  \item \texttt{raport.md},
+  \item \texttt{notatki.md}.
+\end{itemize}
+
+Plik Markdown jest zwykłym plikiem tekstowym. Można go otworzyć praktycznie w każdym edytorze. Specjalne znaki, takie jak \texttt{\#}, \texttt{*}, \texttt{-} czy \texttt{\$}, informują program wyświetlający dokument, jak ma wyglądać tekst.
+
+\section{Dlaczego Markdown jest tak istotny?}
+
+Za każdym razem, rozmawiając z chatem AI, tak naprawdę rozmawiamy z plikiem Markdown. AI potrafi interpretować składnię Markdown i generować raporty w tym formacie.
+
+Dlatego też po skopiowaniu odpowiedzi ma ona całą masę znaczników, na przykład \texttt{\#}, \texttt{*}, \texttt{-} czy \texttt{\$}, które są potrzebne do poprawnego renderowania.
+
+GitHub, czyli archiwum programistyczne, zawiera opisy również w Markdown. Podobnie Google Colab, środowisko programistyczne Pythona, potrafi renderować Markdown. Dzięki temu możemy przygotować raport, który będzie wyglądał dobrze zarówno w przeglądarce, jak i w notebooku.
+
+Warto od razu rozróżnić dwie rzeczy:
+\begin{itemize}
+  \item \textbf{źródło Markdown} -- tekst, który wpisujemy do pliku,
+  \item \textbf{wyrenderowany dokument} -- wygląd tego tekstu po interpretacji składni Markdown.
+\end{itemize}
+
+Na GitHubie możemy przełączać się między widokiem źródła i wyrenderowanym dokumentem. Podobnie edytory kodu, takie jak Visual Studio Code, PyCharm czy Jupyter Notebook, potrafią renderować Markdown w osobnym oknie podglądu.
+
+\subsection{Zanim zaczniemy pisać w Markdown, zobacz przykładowy plik Markdown}
+
+Raport na temat ciała na sprężynie:
+\begin{itemize}
+  \item \href{run:examples/01_markdown/raport_cialo_na_sprezynie.md}{„Ciało na sprężynie”}.
+\end{itemize}
+
+\subsection{Nagłówki}
+
+Nagłówki budują strukturę dokumentu. Im więcej znaków \texttt{\#}, tym niższy poziom nagłówka.
+
+\sourcecode
+\begin{lstlisting}
+# Tytuł dokumentu
+## Główna sekcja
+### Podsekcja
+\end{lstlisting}
+
+\effect
+{\LARGE\bfseries Tytuł dokumentu}\par
+{\Large\bfseries Główna sekcja}\par
+{\large\bfseries Podsekcja}\par
+
+W praktyce jeden dokument powinien mieć jeden główny nagłówek \texttt{\#}. Dalsze części dokumentu organizujemy za pomocą \texttt{\#\#}, \texttt{\#\#\#} itd.
+
+\subsection{Pogrubienie, kursywa i przekreślenie}
+
+\sourcecode
+\begin{lstlisting}
+**tekst pogrubiony**
+*tekst pochylony*
+~~tekst przekreślony~~
+***tekst pogrubiony i pochylony***
+\end{lstlisting}
+
+\effect
+\textbf{tekst pogrubiony}\par
+\textit{tekst pochylony}\par
+\sout{tekst przekreślony}\par
+\textbf{\textit{tekst pogrubiony i pochylony}}\par
+
+Wyróżnień warto używać oszczędnie. Jeśli wszystko jest pogrubione, nic nie jest naprawdę wyróżnione.
+
+\subsection{Akapit i nowa linia}
+
+Nowy akapit tworzymy przez pozostawienie pustej linii.
+
+\sourcecode
+\begin{lstlisting}
+To jest pierwszy akapit.
+
+To jest drugi akapit.
+\end{lstlisting}
+
+\effect
+To jest pierwszy akapit.
+
+To jest drugi akapit.
+
+To ważna zasada: w Markdown pojedyncze naciśnięcie klawisza Enter nie zawsze oznacza nowy akapit.
+
+\subsection{Listy punktowane}
+
+\sourcecode
+\begin{lstlisting}
+- Markdown
+- Colab
+- GitHub
+\end{lstlisting}
+
+\effect
+\begin{itemize}
+  \item Markdown
+  \item Colab
+  \item GitHub
+\end{itemize}
+
+Listy można zagnieżdżać:
+
+\sourcecode
+\begin{lstlisting}
+- GitHub
+  - repozytorium
+  - Issues
+  - historia zmian
+- Colab
+  - tekst
+  - kod
+  - wyniki
+\end{lstlisting}
+
+\effect
+\begin{itemize}
+  \item GitHub
+    \begin{itemize}
+      \item repozytorium
+      \item Issues
+      \item historia zmian
+    \end{itemize}
+  \item Colab
+    \begin{itemize}
+      \item tekst
+      \item kod
+      \item wyniki
+    \end{itemize}
+\end{itemize}
+
+\subsection{Listy numerowane}
+
+\sourcecode
+\begin{lstlisting}
+1. przygotuj dane,
+2. wykonaj obliczenia,
+3. zapisz wynik,
+4. opisz wynik.
+\end{lstlisting}
+
+\effect
+\begin{enumerate}
+  \item przygotuj dane,
+  \item wykonaj obliczenia,
+  \item zapisz wynik,
+  \item opisz wynik.
+\end{enumerate}
+
+Listy numerowane są szczególnie przydatne przy opisie procedury lub instrukcji.
+
+\subsection{Checklisty}
+
+GitHub obsługuje listy zadań.
+
+\sourcecode
+\begin{lstlisting}
+- [x] utworzono notebook
+- [x] wykonano obliczenia
+- [ ] sprawdzono wynik
+\end{lstlisting}
+
+\effect
+\begin{itemize}[label={}]
+  \item \checkboxchecked\ utworzono notebook
+  \item \checkboxchecked\ wykonano obliczenia
+  \item \checkboxempty\ sprawdzono wynik
+\end{itemize}
+
+Checklisty bardzo dobrze nadają się do krótkich list kontrolnych w dokumentacji i GitHub Issues.
+
+\subsection{Linki}
+
+\sourcecode
+\begin{lstlisting}
+[GitHub](https://github.com/)
+\end{lstlisting}
+
+\effect
+\href{https://github.com/}{GitHub}
+
+Zamiast wklejać długi adres do strony, warto umieścić go pod czytelną nazwą.
+
+\subsection{Obrazy}
+
+Obraz osadzamy podobnie jak link, ale na początku dodajemy znak \texttt{!}.
+
+\sourcecode
+\begin{lstlisting}
+![Wykres zależności y od x](wykres.png)
+\end{lstlisting}
+
+Jeżeli plik \texttt{wykres.png} znajduje się w tym samym folderze co dokument Markdown, GitHub wyświetli obraz w miejscu tej instrukcji.
+
+Jeżeli plik znajduje się w podfolderze \texttt{files}, używamy ścieżki:
+
+\sourcecode
+\begin{lstlisting}
+![Wykres zależności y od x](files/wykres.png)
+\end{lstlisting}
+
+\effect
+\begin{center}
+  \includegraphics[width=0.75\textwidth]{wykres.png}
+\end{center}
+
+Tekst w nawiasach kwadratowych jest opisem obrazu. Warto go uzupełniać, ponieważ pomaga zrozumieć zawartość także wtedy, gdy obraz nie może zostać wyświetlony.
+
+W projektach przechowywanych w repozytorium zwykle wygodniej używać \textbf{ścieżek względnych} niż pełnych adresów internetowych.
+
+\newpage
+\subsection{Tabele}
+
+\sourcecode
+\begin{lstlisting}
+| Narzędzie | Typ pliku | Zastosowanie |
+| --- | --- | --- |
+| Markdown | .md | dokumentacja |
+| Colab | .ipynb | obliczenia |
+| GitHub | repozytorium | historia projektu |
+\end{lstlisting}
+
+\effect
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|>{\bfseries}p{0.22\textwidth}|p{0.22\textwidth}|X|}
+\hline
+Narzędzie & Typ pliku & Zastosowanie \\
+\hline
+Markdown & \texttt{.md} & dokumentacja \\
+\hline
+Colab & \texttt{.ipynb} & obliczenia \\
+\hline
+GitHub & repozytorium & historia projektu \\
+\hline
+\end{tabularx}
+\end{table}
+
+Tabele są dobre do krótkich zestawień. Jeśli w komórkach pojawiają się długie akapity tekstu, zwykle lepiej wrócić do zwykłych sekcji i list.
+
+\subsection{Kod w tekście}
+
+Nazwy plików, komendy i bardzo krótkie fragmenty kodu warto oznaczać pojedynczym backtickiem.
+
+\sourcecode
+\begin{lstlisting}
+Uruchom plik `analiza.py` i sprawdź wartość zmiennej `wynik`.
+\end{lstlisting}
+
+\effect
+Uruchom plik \texttt{analiza.py} i sprawdź wartość zmiennej \texttt{wynik}.
+
+\subsection{Bloki kodu}
+
+Większy fragment kodu umieszczamy w osobnym bloku.
+
+\sourcecode
+\begin{lstlisting}
+```python
+x = 5
+y = x**2
+print(y)
+```
+\end{lstlisting}
+
+Podanie nazwy języka, na przykład \texttt{python}, \texttt{bash}, \texttt{html} czy \texttt{json}, pozwala GitHubowi kolorować składnię.
+
+W raporcie technicznym dobrze jest pokazać krótki fragment kodu, który jest istotny dla opisywanego wyniku. Nie trzeba kopiować do raportu całego programu.
+
+\subsection{Cytaty}
+
+\sourcecode
+\begin{lstlisting}
+> Wynik należy zawsze sprawdzić przed jego wykorzystaniem.
+\end{lstlisting}
+
+\effect
+\begin{quote}
+\itshape Wynik należy zawsze sprawdzić przed jego wykorzystaniem.
+\end{quote}
+
+Cytaty można wykorzystać także do krótkiego wyróżnienia komentarza lub uwagi.
+
+\subsection{Matematyka}
+
+GitHub potrafi renderować wzory matematyczne. Krótki wzór umieszczamy wewnątrz pojedynczych znaków dolara.
+
+\sourcecode
+\begin{lstlisting}
+Energia spoczynkowa dana jest wzorem $E=mc^2$.
+\end{lstlisting}
+
+\effect
+Energia spoczynkowa dana jest wzorem $E=mc^2$.
+
+Dłuższy wzór umieszczamy w osobnym bloku.
+
+\sourcecode
+\begin{lstlisting}
+$$
+\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}
+$$
+\end{lstlisting}
+
+\effect
+\[
+\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}.
+\]
+
+Macierze zapisujemy wielowierszowo:
+
+\newpage
+\sourcecode
+\begin{lstlisting}
+$$
+A=
+\begin{pmatrix}
+1 & 2 \\
+3 & 4
+\end{pmatrix}
+$$
+\end{lstlisting}
+
+\effect
+\[
+A=
+\begin{pmatrix}
+1 & 2 \\
+3 & 4
+\end{pmatrix}.
+\]
+
+\subsection{Zrzut ekranu i transkrypcja do Markdown}
+
+Czasem informacja istnieje tylko jako obraz: zrzut ekranu programu, zdjęcie tabeli, komunikat błędu albo fragment zeskanowanego dokumentu. AI może pomóc przepisać zawartość obrazu do tekstu. Taki proces nazywamy tutaj \textbf{transkrypcją}.
+
+Przykładowy workflow:
+\begin{itemize}
+  \item zachowujemy oryginalny obraz,
+  \item prosimy AI o \textbf{przepisanie jego zawartości do kodu Markdown},
+  \item zapisujemy wynik w pliku tekstowym lub Markdown,
+  \item porównujemy transkrypcję z obrazem,
+  \item poprawiamy ewentualne błędy.
+\end{itemize}
+
+Największej ostrożności wymagają:
+\begin{itemize}
+  \item liczby,
+  \item wzory,
+  \item nazwy plików,
+  \item adresy,
+  \item fragmenty kodu,
+  \item komunikaty błędów.
+\end{itemize}
+
+Transkrypcja wygenerowana przez AI jest \textbf{wersją roboczą}, dopóki człowiek jej nie sprawdzi.
+
+\subsection{Poprawne formatowanie matematyki w Markdown}
+
+W materiałach tego kursu polecamy stosowanie prostego zestawu reguł formatowania matematyki, przygotowanego specjalnie tak, aby pliki dobrze renderowały się na GitHubie:
+\begin{itemize}
+  \item \href{run:hints.md}{\texttt{hints.md}}.
+\end{itemize}
+
+Pracując z chatem AI i domagając się kodu Markdown, warto załączać ten plik jako kontekst, aby AI od razu generowało poprawny kod w Markdown.
+
+Różne systemy, takie jak przeglądarkowe chaty AI, Visual Studio Code, Colab i GitHub, mogą różnie renderować wzory matematyczne.
+
+Częstym błędem jest używanie w kodzie Markdown znaków \verb|\[| i \verb|\]| zamiast \texttt{\$ \$} do oznaczania wzorów matematycznych. Wtedy GitHub nie renderuje wzoru, a Colab renderuje go poprawnie.
+
+\subsection{Dobre materiały o Markdown}
+
+\begin{itemize}
+  \item \href{https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax}{GitHub Docs -- Basic writing and formatting syntax},
+  \item \href{https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions}{GitHub Docs -- Writing mathematical expressions},
+  \item \href{https://www.markdownguide.org/basic-syntax/}{Markdown Guide -- Basic Syntax},
+  \item \href{https://www.markdownguide.org/cheat-sheet/}{Markdown Guide -- Cheat Sheet}.
+\end{itemize}
+
+\end{document}

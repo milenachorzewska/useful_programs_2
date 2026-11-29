@@ -1,0 +1,309 @@
+%----------------------------------------------------------------------------------------
+%CO TO JEST LASER? (WERSJA FINALNA)
+%----------------------------------------------------------------------------------------
+\documentclass[aspectratio=169]{beamer}
+
+% Kodowanie i język polski
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+
+% Czcionka Times New Roman (tekst oraz matematyka)
+\usepackage{mathptmx}
+\usefonttheme{serif}
+
+% Pakiety matematyczne i graficzne
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{./images/}}
+\usepackage{booktabs}
+\usepackage{tikz}
+
+% Motyw bazowy
+\usetheme{Madrid}
+
+% Moje bauhausowe kolory
+\definecolor{MondrianBlue}{RGB}{0, 61, 165}      % Głęboki niebieski Mondriana (#003DA5)
+\definecolor{MondrianRed}{RGB}{214, 40, 40}      % Wyrazisty czerwony (#D62828)
+\definecolor{MondrianYellow}{RGB}{247, 184, 1}   % Nasycony żółty (#F7B801)
+\definecolor{MondrianBlack}{RGB}{20, 20, 20}     % Głęboka czerń
+\definecolor{MondrianLight}{RGB}{238, 243, 252}  % Jasne tło bloków
+
+% Konfiguracja palet kolorów
+\setbeamercolor{structure}{fg=MondrianBlue}
+\setbeamercolor{palette primary}{bg=MondrianBlue, fg=white}
+\setbeamercolor{palette secondary}{bg=MondrianRed, fg=white}
+\setbeamercolor{palette tertiary}{bg=MondrianYellow, fg=MondrianBlack}
+\setbeamercolor{titlelike}{bg=MondrianBlue, fg=white}
+
+% Kolory trzech rodzajów bloków
+\setbeamercolor{block title}{bg=MondrianBlue, fg=white}
+\setbeamercolor{block body}{bg=MondrianLight, fg=MondrianBlack}
+
+\setbeamercolor{block title alerted}{bg=MondrianRed, fg=white}
+\setbeamercolor{block body alerted}{bg=MondrianRed!10, fg=MondrianBlack}
+
+\setbeamercolor{block title example}{bg=MondrianYellow, fg=MondrianBlack}
+\setbeamercolor{block body example}{bg=MondrianYellow!16, fg=MondrianBlack}
+
+\setbeamercolor{alerted text}{fg=MondrianRed}
+
+% Usunięcie ikon nawigacji
+\setbeamertemplate{navigation symbols}{}
+
+% Dolny pasek w trzech kolorach: niebieski, czerwony, żółty 
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.44\paperwidth,ht=2.6ex,dp=1.1ex,left,leftskip=0.8em]{palette primary}%
+      \textbf{Uniwersytet Wrocławski} $\cdot$ Wydział Fizyki i Astronomii
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.36\paperwidth,ht=2.6ex,dp=1.1ex,center]{palette secondary}%
+      \insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.20\paperwidth,ht=2.6ex,dp=1.1ex,right,rightskip=0.8em]{palette tertiary}%
+      \textbf{\insertframenumber{} / \inserttotalframenumber}
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+% Dane prezentacji 
+\title[Co to jest laser?]{Co to jest laser?}
+\subtitle{Podstawy fizyczne, budowa oraz współczesne zastosowania}
+\author{Milena Chorzewska}
+\institute[UWr]{
+    Uniwersytet Wrocławski \\
+    Wydział Fizyki i Astronomii
+}
+\date{12 XI 2026}
+
+%----------------------------------------------------------------------------------------
+%	TREŚĆ PREZENTACJI (
+%----------------------------------------------------------------------------------------
+\begin{document}
+
+% --- SLAJD 1: Strona tytułowa 
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+% --- SLAJD 2: Plan prezentacji ---
+\begin{frame}
+    \frametitle{Plan prezentacji}
+    \vspace{0.3cm}
+    \tableofcontents
+\end{frame}
+
+% ========================================================================================
+\section{Definicja i geneza kwantowych wzmacniaczy światła}
+% ========================================================================================
+
+% --- SLAJD 3: Definicja i historia ---
+\begin{frame}
+    \frametitle{Definicja i geneza laserów}
+    
+    \begin{block}{LASER -- Light Amplification by Stimulated Emission of Radiation}
+        Kwantowy generator spójnego promieniowania oparty na emisji wymuszonej.
+    \end{block}
+    
+    \vspace{0.45cm}
+    \begin{enumerate}
+        \setlength\itemsep{0.65em}
+        \item \textbf{1917 r. (A. Einstein):} teoria emisji wymuszonej.
+        \item \textbf{1954 r. (Townes, Basow, Prochorow):} maser amoniakalny ($\lambda \approx 1{,}25\text{ cm}$).
+        \item \textbf{1960 r. (T. Maiman):} pierwszy laser rubinowy ($\lambda = 694{,}3\text{ nm}$).
+        \item \textbf{Współczesność:} lasery półprzewodnikowe, XFEL oraz impulsy femtosekundowe.
+    \end{enumerate}
+\end{frame}
+
+% ========================================================================================
+\section{Kwantowe podstawy akcji laserowej}
+% ========================================================================================
+
+% --- SLAJD 4: Współczynniki Einsteina (2 kolumny) ---
+\begin{frame}
+    \frametitle{Współczynniki Einsteina i emisja wymuszona}
+    
+    \begin{columns}[c]
+        \column{0.52\textwidth}
+        \begin{itemize}
+            \setlength\itemsep{0.55em}
+            \item \textbf{Absorpcja:} $W_{12} = B_{12}\rho(\nu)N_1$
+            \item \textbf{Emisja spontaniczna:} $W_{21}^{\text{sp}} = A_{21}N_2$
+            \item \textbf{Emisja wymuszona:} $W_{21}^{\text{wym}} = B_{21}\rho(\nu)N_2$
+        \end{itemize}
+        
+        \vspace{0.35cm}
+        \begin{alertblock}{Kwant wymuszony}
+            Identyczna częstość $\nu$, faza, polaryzacja i wektor falowy $\vec{k}$.
+        \end{alertblock}
+        
+        \column{0.44\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.85]
+            \draw[thick, MondrianBlack] (0,0) -- (2.2,0) node[right] {$E_1$};
+            \draw[thick, MondrianBlack] (0,1.4) -- (2.2,1.4) node[right] {$E_2$};
+            \filldraw[MondrianBlue] (1.1,1.4) circle (3pt);
+            \draw[->, thick, dashed, MondrianBlue] (1.1,1.3) -- (1.1,0.1);
+            \draw[->, thick, MondrianRed] (-0.8,0.7) -- (0.9,0.7) node[midway, above] {$h\nu$};
+            \draw[->, thick, MondrianRed] (1.3,0.9) -- (3.0,0.9) node[right] {$h\nu$};
+            \draw[->, thick, MondrianRed] (1.3,0.5) -- (3.0,0.5) node[right] {$h\nu$};
+        \end{tikzpicture}
+        
+        \vspace{0.35cm}
+        $$\frac{A_{21}}{B_{21}} = \frac{8\pi h\nu^3}{c^3}, \quad g_1 B_{12} = g_2 B_{21}$$
+    \end{columns}
+\end{frame}
+
+% --- SLAJD 5: Inwersja obsadzeń ---
+\begin{frame}
+    \frametitle{Inwersja obsadzeń i układy pompowania}
+    
+    Wzmocnienie ośrodka ($I(z) = I_0 e^{gz}$, $g > 0$) wymaga \textbf{inwersji obsadzeń}:
+    $$N_2 > \frac{g_2}{g_1} N_1$$
+    
+    \vspace{0.2cm}
+    \begin{block}{Układ dwupoziomowy}
+        Pompowanie optyczne prowadzi maksymalnie do nasycenia ($N_2 = N_1$).
+    \end{block}
+    
+    \vspace{0.25cm}
+    \begin{exampleblock}{Układy wielopoziomowe}
+        \begin{itemize}
+            \setlength\itemsep{0.4em}
+            \item \textbf{Trójpoziomowy (rubin):} poziom metatrwały $E_2$ ($\tau_{21} \sim 3\text{ ms}$) gromadzi wzbudzenia.
+            \item \textbf{Czteropoziomowy (He-Ne, Nd:YAG):} szybkie opróżnianie $E_1$ ($N_1 \approx 0$) obniża próg akcji.
+        \end{itemize}
+    \end{exampleblock}
+\end{frame}
+
+% ========================================================================================
+\section{Rezonator optyczny i parametry wiązki laserowej}
+% ========================================================================================
+
+% --- SLAJD 6: Rezonator optyczny + czysto przycięty schemat (2 kolumny) ---
+\begin{frame}
+    \frametitle{Rezonator optyczny i warunek progowy}
+    
+    \begin{columns}[c]
+        \column{0.48\textwidth}
+        \begin{enumerate}
+            \setlength\itemsep{0.4em}
+            \item \textbf{Ośrodek czynny} ze wzmocnieniem $g(\nu)$.
+            \item \textbf{Układ pompujący} (optyczny / elektryczny).
+            \item \textbf{Rezonator Fabry'ego-Pérota} ($R_1 \approx 1$, $R_2 < 1$).
+        \end{enumerate}
+        
+        \vspace{0.25cm}
+        \begin{alertblock}{Rezonans i próg generacji}
+            $$L = m\frac{\lambda}{2}, \quad \Delta\nu_{\text{FSR}} = \frac{c}{2nL}$$
+            $$R_1 R_2 \exp\big[2(g - \alpha)L\big] \ge 1$$
+        \end{alertblock}
+        
+        \column{0.48\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=\linewidth, height=0.46\textheight, keepaspectratio, trim=0 0 0 0, clip]{schemat_lasera}
+            \caption{\scriptsize Schemat rezonatora optycznego z ośrodkiem czynnym.}
+        \end{figure}
+    \end{columns}
+\end{frame}
+
+% --- SLAJD 7: Parametry wiązki laserowej (2 kolumny) ---
+\begin{frame}
+    \frametitle{Parametry promieniowania laserowego}
+    
+    \begin{columns}[c]
+        \column{0.46\textwidth}
+        \begin{itemize}
+            \setlength\itemsep{0.55em}
+            \item \textbf{Monochromatyczność:} $\Delta\nu \ll \Delta\nu_{\text{Doppler}}$
+            \item \textbf{Spójność:} $\tau_c \sim 1/\Delta\nu$, \quad $L_c = c\tau_c$
+            \item \textbf{Kierunkowość:} wiązka $\text{TEM}_{00}$, \quad $\theta \approx \frac{\lambda}{\pi w_0}$
+            \item \textbf{Wysoka spektralna gęstość mocy}
+        \end{itemize}
+        
+        \column{0.50\textwidth}
+        \begin{table}
+            \centering
+            \footnotesize
+            \setlength{\tabcolsep}{4pt}
+            \begin{tabular}{l c c}
+                \toprule
+                \textbf{Parametr} & \textbf{Źródło term.} & \textbf{Laser} \\
+                \midrule
+                Emisja & spontaniczna & wymuszona \\
+                Droga $L_c$ & $\sim 10^{-6}\text{ m}$ & $1 - 10^5\text{ m}$ \\
+                Rozbieżność & $4\pi\text{ sr}$ & $\sim 10^{-3}\text{ rad}$ \\
+                Statystyka & Bose-Einstein & Poissona \\
+                \bottomrule
+            \end{tabular}
+            \caption{\scriptsize Porównanie źródła termicznego i lasera.}
+        \end{table}
+    \end{columns}
+\end{frame}
+
+% ========================================================================================
+\section{Klasyfikacja laserów i współczesne zastosowania}
+% ========================================================================================
+
+% --- SLAJD 8: Klasyfikacja i reżimy pracy ---
+\begin{frame}
+    \frametitle{Klasyfikacja laserów i praca impulsowa}
+    
+    \begin{block}{Podział według ośrodka czynnego}
+        \begin{itemize}
+            \setlength\itemsep{0.35em}
+            \item \textbf{Gazowe:} He-Ne ($632{,}8\text{ nm}$), $\text{CO}_2$ ($10{,}6\ \mu\text{m}$), ArF ($193\text{ nm}$).
+            \item \textbf{Na ciele stałym:} Nd:YAG ($1064\text{ nm}$), Ti:Szafir, światłowodowe $\text{Er}^{3+}$.
+            \item \textbf{Półprzewodnikowe i XFEL:} złącza p-n oraz lasery rentgenowskie.
+        \end{itemize}
+    \end{block}
+    
+    \vspace{0.35cm}
+    \begin{exampleblock}{Reżimy pracy impulsowej}
+        \textbf{Q-switching} (impulsy $\text{ns}$) oraz \textbf{mode-locking / CPA} (impulsy $\text{fs}$, moce rzędu $\text{PW}$).
+    \end{exampleblock}
+\end{frame}
+
+% --- SLAJD 9: Zastosowania ---
+\begin{frame}
+    \frametitle{Zastosowania w nauce, technice i medycynie}
+    
+    \vspace{0.25cm}
+    \begin{enumerate}
+        \setlength\itemsep{0.7em}
+        \item \textbf{Fizyka i metrologia:} detektory fal grawitacyjnych (LIGO), pułapki atomowe (MOT), zegary optyczne ($\Delta\nu/\nu \sim 10^{-18}$).
+        \item \textbf{Telekomunikacja i teledetekcja:} światłowody (WDM), spektroskopia, LIDAR.
+        \item \textbf{Przemysł:} mikroobróbka, litografia EUV, druk 3D (SLM).
+        \item \textbf{Medycyna i biofizyka:} chirurgia refrakcyjna, pęsety optyczne, mikroskopia wielofotonowa.
+    \end{enumerate}
+\end{frame}
+
+% --- SLAJD 10: Podsumowanie i literatura ---
+\begin{frame}
+    \frametitle{Podsumowanie i literatura}
+    
+    \begin{itemize}
+        \setlength\itemsep{0.45em}
+        \item Akcja laserowa wymaga \textbf{inwersji obsadzeń} ($N_2 > \frac{g_2}{g_1}N_1$) i spełnienia \textbf{warunku progowego} w rezonatorze.
+        \item Spójność, monochromatyczność i ultrakrótkie impulsy czynią laser kluczowym narzędziem współczesnej fizyki.
+    \end{itemize}
+    
+    \vspace{0.35cm}
+    \begin{block}{Literatura}
+        \begin{itemize}
+            \setlength\itemsep{0.3em}
+            \item Z. Płochocki, \textit{Co to jest laser?}, Wiedza Powszechna, Warszawa 1966.
+            \item B. Ziętek, \textit{Lasery}, Wydawnictwo Naukowe UMK, Toruń 2009.
+            \item O. Svelto, \textit{Principles of Lasers}, Springer, New York 2010.
+        \end{itemize}
+    \end{block}
+    
+    \vspace{0.25cm}
+    \centering
+    \textbf{\Large\color{MondrianBlue} Dziękuję za uwagę!}
+\end{frame}
+
+\end{document}

@@ -2,8 +2,8 @@
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/api
+https://milenachorzewska.github.io/Dane-nieba/
 
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/api
+https://github.com/milenachorzewska/Dane-nieba

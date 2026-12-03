@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Rzut ukośny — laboratorium</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff;
+      --ink: #111;
+      --red: #e52421;
+      --yellow: #f5d328;
+      --blue: #164bba;
+      --line: 5px solid var(--ink);
+      --small-line: 3px solid var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    button, input { font: inherit; }
+
+    .page {
+      width: min(1180px, calc(100% - 36px));
+      margin: 28px auto;
+      border: var(--line);
+      background: var(--paper);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 24px;
+      border-bottom: var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 3.4rem);
+      line-height: .96;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .title-mark {
+      width: 74px;
+      height: 74px;
+      border: var(--small-line);
+      background: var(--red);
+      box-shadow: 12px 12px 0 var(--yellow);
+    }
+
+    .intro {
+      max-width: 680px;
+      margin: 0;
+      padding: 16px 24px;
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      border-top: var(--line);
+    }
+
+    .visual {
+      min-width: 0;
+      border-right: var(--line);
+    }
+
+    .visual-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: var(--small-line);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .72rem;
+      letter-spacing: .08em;
+    }
+
+    .live-dot {
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--ink);
+      background: var(--red);
+    }
+
+    .chart-wrap {
+      position: relative;
+      padding: 12px 14px 8px;
+    }
+
+    #trajectory {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 760 / 430;
+      overflow: visible;
+    }
+
+    .axis { stroke: var(--ink); stroke-width: 3; }
+    .gridline { stroke: var(--ink); stroke-width: 1; opacity: .14; }
+    .tick { stroke: var(--ink); stroke-width: 2; }
+    .axis-label, .tick-label, .vector-label {
+      fill: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .axis-label { font-size: 15px; font-weight: 700; }
+    .tick-label { font-size: 12px; }
+    .trajectory-line {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .velocity-vector { stroke: var(--red); stroke-width: 4; }
+    .acceleration-vector { stroke: var(--ink); stroke-width: 4; }
+    .vector-label { font-size: 15px; font-weight: 800; }
+    .projectile {
+      fill: var(--yellow);
+      stroke: var(--ink);
+      stroke-width: 3;
+    }
+    .ground { fill: var(--ink); }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 9px 18px 14px;
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .legend-swatch { width: 22px; height: 5px; background: var(--blue); }
+    .legend-swatch.velocity { background: var(--red); }
+    .legend-swatch.acceleration { background: var(--ink); }
+
+    .panel { min-width: 0; }
+    .panel-section { padding: 16px 18px; border-bottom: var(--small-line); }
+    .panel-section:last-child { border-bottom: 0; }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .control { margin: 0 0 17px; }
+    .control:last-child { margin-bottom: 0; }
+
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    output {
+      min-width: 70px;
+      padding: 3px 6px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      display: block;
+      width: 100%;
+      height: 22px;
+      margin: 0;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    input[type="range"]:focus-visible,
+    button:focus-visible {
+      outline: 3px dashed var(--blue);
+      outline-offset: 3px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    button {
+      min-height: 43px;
+      padding: 8px 10px;
+      border: var(--small-line);
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+
+    button:hover { box-shadow: 3px 3px 0 var(--ink); transform: translate(-2px, -2px); }
+    button.primary { background: var(--red); }
+    button.reset { background: var(--yellow); }
+    button:active { box-shadow: none; transform: translate(1px, 1px); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .metric {
+      min-height: 66px;
+      padding: 8px;
+      border: 2px solid var(--ink);
+    }
+
+    .metric:nth-child(3n + 1) { background: var(--yellow); }
+    .metric:nth-child(3n + 2) { background: var(--paper); }
+    .metric:nth-child(3n) { background: var(--blue); color: var(--paper); }
+    .metric-label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vectors {
+      display: grid;
+      gap: 8px;
+      font-size: .84rem;
+      line-height: 1.45;
+    }
+
+    .vector-readout {
+      padding: 8px;
+      border-left: 5px solid var(--red);
+      background: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vector-readout.accel { border-left-color: var(--ink); }
+    .vector-readout strong { display: block; margin-bottom: 2px; }
+    .equation {
+      padding: 12px 18px;
+      border-top: var(--line);
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+    .equation strong { text-transform: uppercase; }
+    .equation code {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: .82rem;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 18px;
+      border-top: var(--line);
+      background: var(--yellow);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 820px) {
+      .workspace { grid-template-columns: 1fr; }
+      .visual { border-right: 0; border-bottom: var(--line); }
+      .panel { display: grid; grid-template-columns: 1fr 1fr; }
+      .panel-section:nth-child(odd) { border-right: var(--small-line); }
+      .panel-section:last-child { grid-column: 1 / -1; border-top: var(--small-line); }
+    }
+
+    @media (max-width: 560px) {
+      .page { width: calc(100% - 20px); margin: 14px auto; box-shadow: 6px 6px 0 var(--ink); }
+      .masthead { padding: 16px; }
+      .title-mark { width: 48px; height: 48px; box-shadow: 7px 7px 0 var(--yellow); }
+      .intro { padding: 13px 16px; font-size: .88rem; }
+      .panel { grid-template-columns: 1fr; }
+      .panel-section:nth-child(odd) { border-right: 0; }
+      .panel-section:last-child { grid-column: auto; }
+      .panel-section { border-bottom: var(--small-line); }
+      .visual-heading { padding-inline: 12px; }
+      .chart-wrap { padding-inline: 4px; }
+      .footer { flex-direction: column; }
+      .axis-label { font-size: 18px; }
+      .tick-label { font-size: 15px; }
+      .vector-label { font-size: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Mechanika · interaktywne laboratorium 01</p>
+        <h1>Rzut<br>ukośny</h1>
+      </div>
+      <div class="title-mark" aria-hidden="true"></div>
+    </header>
+
+    <p class="intro">
+      Zmień parametry i obserwuj tor lotu. W każdej chwili możesz odczytać
+      wektor prędkości <strong>v⃗</strong> oraz przyspieszenia <strong>a⃗</strong>.
+      Pomijamy opór powietrza.
+    </p>
+
+    <section class="workspace" aria-label="Symulacja rzutu ukośnego">
+      <section class="visual" aria-label="Wykres toru lotu">
+        <div class="visual-heading">
+          <span>Tor lotu · x–y</span>
+          <span class="live-badge"><span class="live-dot" aria-hidden="true"></span><span id="status">Gotowy</span></span>
+        </div>
+        <div class="chart-wrap">
+          <svg id="trajectory" viewBox="0 0 760 430" role="img" aria-labelledby="chartTitle chartDesc">
+            <title id="chartTitle">Wykres toru lotu pocisku</title>
+            <desc id="chartDesc">Paraboliczny tor rzutu ukośnego z wektorami prędkości i przyspieszenia.</desc>
+            <defs>
+              <marker id="arrowVelocity" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+                <path d="M0,0 L9,4.5 L0,9 Z" fill="#e52421"></path>
+              </marker>
+              <marker id="arrowAcceleration" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+                <path d="M0,0 L9,4.5 L0,9 Z" fill="#111111"></path>
+              </marker>
+            </defs>
+            <g id="grid"></g>
+            <path id="ground" class="ground"></path>
+            <path id="path" class="trajectory-line"></path>
+            <line id="velocityArrow" class="velocity-vector" marker-end="url(#arrowVelocity)"></line>
+            <line id="accelerationArrow" class="acceleration-vector" marker-end="url(#arrowAcceleration)"></line>
+            <text id="velocityLabel" class="vector-label" fill="#e52421">v⃗</text>
+            <text id="accelerationLabel" class="vector-label">a⃗</text>
+            <circle id="projectile" class="projectile" r="9"></circle>
+            <text id="xLabel" class="axis-label" text-anchor="middle">x [m]</text>
+            <text id="yLabel" class="axis-label" text-anchor="middle">y [m]</text>
+          </svg>
+        </div>
+        <div class="legend" aria-label="Legenda wykresu">
+          <span class="legend-item"><span class="legend-swatch"></span>tor lotu</span>
+          <span class="legend-item"><span class="legend-swatch velocity"></span>prędkość v⃗</span>
+          <span class="legend-item"><span class="legend-swatch acceleration"></span>przyspieszenie a⃗</span>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Ustawienia i wyniki">
+        <section class="panel-section">
+          <h2>Parametry</h2>
+          <div class="control">
+            <div class="control-head">
+              <label for="speed">Prędkość początkowa v₀</label>
+              <output id="speedOut" for="speed">25 m/s</output>
+            </div>
+            <input id="speed" type="range" min="5" max="40" step="1" value="25">
+          </div>
+          <div class="control">
+            <div class="control-head">
+              <label for="angle">Kąt wyrzutu α</label>
+              <output id="angleOut" for="angle">45°</output>
+            </div>
+            <input id="angle" type="range" min="10" max="80" step="1" value="45">
+          </div>
+          <div class="control">
+            <div class="control-head">
+              <label for="height">Wysokość początkowa h₀</label>
+              <output id="heightOut" for="height">5 m</output>
+            </div>
+            <input id="height" type="range" min="0" max="30" step="1" value="5">
+          </div>
+          <div class="control">
+            <div class="control-head">
+              <label for="gravity">Przyspieszenie g</label>
+              <output id="gravityOut" for="gravity">9,81 m/s²</output>
+            </div>
+            <input id="gravity" type="range" min="2" max="20" step="0.1" value="9.81">
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Sterowanie</h2>
+          <div class="buttons">
+            <button id="play" class="primary" type="button" aria-label="Uruchom lub wstrzymaj animację">▶ Start</button>
+            <button id="reset" class="reset" type="button">↺ Od nowa</button>
+            <button id="slower" type="button" aria-label="Zmniejsz prędkość animacji">− Wolniej</button>
+            <button id="faster" type="button" aria-label="Zwiększ prędkość animacji">+ Szybciej</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Wyniki</h2>
+          <div class="metrics">
+            <div class="metric"><span class="metric-label">Czas lotu</span><span class="metric-value" id="flightTime">—</span></div>
+            <div class="metric"><span class="metric-label">Zasięg</span><span class="metric-value" id="range">—</span></div>
+            <div class="metric"><span class="metric-label">Maks. wysokość</span><span class="metric-value" id="maxHeight">—</span></div>
+            <div class="metric"><span class="metric-label">Czas symulacji</span><span class="metric-value" id="clock">0,00 s</span></div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Wektory w chwili t</h2>
+          <div class="vectors" aria-live="polite">
+            <div class="vector-readout">
+              <strong>Prędkość v⃗</strong>
+              <span id="velocityReadout">v⃗ = (0,00; 0,00) m/s</span><br>
+              <span id="speedReadout">|v⃗| = 0,00 m/s</span>
+            </div>
+            <div class="vector-readout accel">
+              <strong>Przyspieszenie a⃗</strong>
+              <span id="accelerationReadout">a⃗ = (0,00; −9,81) m/s²</span><br>
+              <span>|a⃗| = g</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="equation" aria-label="Równania ruchu">
+      <strong>Model ruchu</strong><br>
+      <code>x(t) = v₀ cos(α) · t</code> &nbsp;·&nbsp;
+      <code>y(t) = h₀ + v₀ sin(α) · t − ½ g t²</code><br>
+      <span>Strzałki wektorów są poglądowe; składowe i wartości liczbowe podano obok wykresu.</span>
+    </section>
+
+    <footer class="footer">
+      <span>Fizyka w ruchu</span>
+      <span>Model idealny · bez oporu powietrza</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+      const controls = {
+        speed: $("speed"),
+        angle: $("angle"),
+        height: $("height"),
+        gravity: $("gravity")
+      };
+      const svg = {
+        grid: $("grid"),
+        ground: $("ground"),
+        path: $("path"),
+        projectile: $("projectile"),
+        velocityArrow: $("velocityArrow"),
+        accelerationArrow: $("accelerationArrow"),
+        velocityLabel: $("velocityLabel"),
+        accelerationLabel: $("accelerationLabel"),
+        xLabel: $("xLabel"),
+        yLabel: $("yLabel")
+      };
+
+      const plot = { left: 66, right: 730, top: 28, bottom: 370 };
+      let model;
+      let time = 0;
+      let playing = false;
+      let animationSpeed = 1;
+      let previousFrame = 0;
+      let frameId = 0;
+
+      const format = (value, digits = 2) =>
+        value.toLocaleString("pl-PL", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
+      function readModel() {
+        const v0 = Number(controls.speed.value);
+        const angle = Number(controls.angle.value) * Math.PI / 180;
+        const h0 = Number(controls.height.value);
+        const g = Number(controls.gravity.value);
+        const vx = v0 * Math.cos(angle);
+        const vy = v0 * Math.sin(angle);
+        const flightTime = (vy + Math.sqrt(vy * vy + 2 * g * h0)) / g;
+        const range = vx * flightTime;
+        const maxHeight = h0 + vy * vy / (2 * g);
+
+        return { v0, angle, h0, g, vx, vy, flightTime, range, maxHeight };
+      }
+
+      function mapPoint(x, y) {
+        return {
+          x: plot.left + x / model.range * (plot.right - plot.left),
+          y: plot.bottom - y / model.maxHeight * (plot.bottom - plot.top)
+        };
+      }
+
+      function renderGrid() {
+        const horizontalCount = 4;
+        const verticalCount = 5;
+        const parts = [];
+
+        for (let i = 0; i <= horizontalCount; i++) {
+          const y = plot.bottom - i / horizontalCount * (plot.bottom - plot.top);
+          const value = model.maxHeight * i / horizontalCount;
+          parts.push(`<line class="gridline" x1="${plot.left}" y1="${y}" x2="${plot.right}" y2="${y}"></line>`);
+          parts.push(`<line class="tick" x1="${plot.left - 5}" y1="${y}" x2="${plot.left}" y2="${y}"></line>`);
+          parts.push(`<text class="tick-label" x="${plot.left - 10}" y="${y + 4}" text-anchor="end">${format(value, 0)}</text>`);
+        }
+
+        for (let i = 0; i <= verticalCount; i++) {
+          const x = plot.left + i / verticalCount * (plot.right - plot.left);
+          const value = model.range * i / verticalCount;
+          parts.push(`<line class="gridline" x1="${x}" y1="${plot.top}" x2="${x}" y2="${plot.bottom}"></line>`);
+          parts.push(`<line class="tick" x1="${x}" y1="${plot.bottom}" x2="${x}" y2="${plot.bottom + 5}"></line>`);
+          parts.push(`<text class="tick-label" x="${x}" y="${plot.bottom + 21}" text-anchor="middle">${format(value, 0)}</text>`);
+        }
+
+        parts.push(`<line class="axis" x1="${plot.left}" y1="${plot.top}" x2="${plot.left}" y2="${plot.bottom}"></line>`);
+        parts.push(`<line class="axis" x1="${plot.left}" y1="${plot.bottom}" x2="${plot.right}" y2="${plot.bottom}"></line>`);
+        svg.grid.innerHTML = parts.join("");
+        svg.ground.setAttribute("d", `M${plot.left},${plot.bottom + 3} H${plot.right} V${plot.bottom + 9} H${plot.left} Z`);
+        svg.xLabel.setAttribute("x", (plot.left + plot.right) / 2);
+        svg.xLabel.setAttribute("y", 420);
+        svg.yLabel.setAttribute("x", 18);
+        svg.yLabel.setAttribute("y", (plot.top + plot.bottom) / 2);
+        svg.yLabel.setAttribute("transform", `rotate(-90 18 ${(plot.top + plot.bottom) / 2})`);
+      }
+
+      function renderPath() {
+        const samples = 100;
+        const points = [];
+        for (let i = 0; i <= samples; i++) {
+          const t = model.flightTime * i / samples;
+          const x = model.vx * t;
+          const y = Math.max(0, model.h0 + model.vy * t - 0.5 * model.g * t * t);
+          const point = mapPoint(x, y);
+          points.push(`${i === 0 ? "M" : "L"}${point.x.toFixed(2)},${point.y.toFixed(2)}`);
+        }
+        svg.path.setAttribute("d", points.join(" "));
+      }
+
+      function updateVectors(x, y, vx, vy) {
+        const point = mapPoint(x, y);
+        const vectorScale = Math.min(1.7, 92 / Math.max(model.v0, 1));
+        const velocityEnd = {
+          x: point.x + vx * vectorScale,
+          y: point.y - vy * vectorScale
+        };
+        const accelLength = Math.min(54, 18 + model.g * 2.2);
+        const accelerationEnd = { x: point.x, y: point.y + accelLength };
+
+        svg.projectile.setAttribute("cx", point.x);
+        svg.projectile.setAttribute("cy", point.y);
+        svg.velocityArrow.setAttribute("x1", point.x);
+        svg.velocityArrow.setAttribute("y1", point.y);
+        svg.velocityArrow.setAttribute("x2", velocityEnd.x);
+        svg.velocityArrow.setAttribute("y2", velocityEnd.y);
+        svg.accelerationArrow.setAttribute("x1", point.x);
+        svg.accelerationArrow.setAttribute("y1", point.y);
+        svg.accelerationArrow.setAttribute("x2", accelerationEnd.x);
+        svg.accelerationArrow.setAttribute("y2", accelerationEnd.y);
+        svg.velocityLabel.setAttribute("x", velocityEnd.x + 8);
+        svg.velocityLabel.setAttribute("y", velocityEnd.y - 7);
+        svg.accelerationLabel.setAttribute("x", accelerationEnd.x + 8);
+        svg.accelerationLabel.setAttribute("y", accelerationEnd.y + 3);
+
+        $("clock").textContent = `${format(time)} s`;
+        $("velocityReadout").textContent = `v⃗ = (${format(vx)}; ${format(vy)}) m/s`;
+        $("speedReadout").textContent = `|v⃗| = ${format(Math.hypot(vx, vy))} m/s`;
+        $("accelerationReadout").textContent = `a⃗ = (0,00; −${format(model.g)}) m/s²`;
+      }
+
+      function updateAt(currentTime) {
+        const t = Math.max(0, Math.min(currentTime, model.flightTime));
+        const x = model.vx * t;
+        const y = Math.max(0, model.h0 + model.vy * t - 0.5 * model.g * t * t);
+        const vx = model.vx;
+        const vy = model.vy - model.g * t;
+        time = t;
+        updateVectors(x, y, vx, vy);
+      }
+
+      function updateLabels() {
+        $("speedOut").textContent = `${controls.speed.value} m/s`;
+        $("angleOut").textContent = `${controls.angle.value}°`;
+        $("heightOut").textContent = `${controls.height.value} m`;
+        $("gravityOut").textContent = `${format(Number(controls.gravity.value))} m/s²`;
+        $("flightTime").textContent = `${format(model.flightTime)} s`;
+        $("range").textContent = `${format(model.range)} m`;
+        $("maxHeight").textContent = `${format(model.maxHeight)} m`;
+      }
+
+      function recalculate(resetTime = true) {
+        model = readModel();
+        if (resetTime) {
+          stop();
+          time = 0;
+        } else {
+          time = Math.min(time, model.flightTime);
+        }
+        updateLabels();
+        renderGrid();
+        renderPath();
+        updateAt(time);
+      }
+
+      function stop() {
+        playing = false;
+        if (frameId) cancelAnimationFrame(frameId);
+        frameId = 0;
+        $("play").textContent = "▶ Start";
+        $("status").textContent = "Wstrzymano";
+      }
+
+      function animate(timestamp) {
+        if (!playing) return;
+        if (!previousFrame) previousFrame = timestamp;
+        const delta = Math.min((timestamp - previousFrame) / 1000, 0.05);
+        previousFrame = timestamp;
+        time += delta * animationSpeed;
+
+        if (time >= model.flightTime) {
+          time = model.flightTime;
+          updateAt(time);
+          stop();
+          $("status").textContent = "Koniec lotu";
+          return;
+        }
+
+        updateAt(time);
+        frameId = requestAnimationFrame(animate);
+      }
+
+      function togglePlay() {
+        if (playing) {
+          stop();
+          return;
+        }
+        if (time >= model.flightTime) time = 0;
+        playing = true;
+        previousFrame = 0;
+        $("play").textContent = "Ⅱ Pauza";
+        $("status").textContent = "Lot trwa";
+        frameId = requestAnimationFrame(animate);
+      }
+
+      Object.values(controls).forEach((control) => {
+        control.addEventListener("input", () => recalculate());
+      });
+
+      $("play").addEventListener("click", togglePlay);
+      $("reset").addEventListener("click", () => {
+        stop();
+        animationSpeed = 1;
+        time = 0;
+        recalculate();
+        $("status").textContent = "Gotowy";
+      });
+      $("slower").addEventListener("click", () => {
+        animationSpeed = Math.max(0.25, animationSpeed / 1.5);
+      });
+      $("faster").addEventListener("click", () => {
+        animationSpeed = Math.min(4, animationSpeed * 1.5);
+      });
+
+      recalculate();
+    })();
+  </script>
+</body>
+</html>

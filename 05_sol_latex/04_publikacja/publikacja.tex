@@ -415,8 +415,8 @@ f'' + 4g^2 f - \gamma\left(2g'' + 4g^3\right) &=& 0\,. \label{eq:conf2}
 \noindent For any real coupling constants $\varrho_1, \varrho_2 \neq 0$, the determinant of the kinetic matrix is $W = -(1 + 4\gamma^2) < 0$, allowing us to decouple the second derivatives explicitly:
 
 \begin{eqnarray}
-f'' &=& \frac{4g}{1 + 4\gamma^2}\left[-(1 + 6\gamma^2)fg + 2\gamma fg\right]\,, \label{eq:dec_f} \\
-g'' &=& \frac{2g}{1 + 4\gamma^2}\left[2f^2 - (1 + 4\gamma^2)g^2 - 2\gamma fg\right]\,. \label{eq:dec_g}
+f'' &=& \frac{4g}{1+4\gamma^2}\left[-(1+6\gamma^2)fg + 2\gamma f^2\right]\,, \label{eq:dec_f} \\
+g'' &=& \frac{2g}{1+4\gamma^2}\left[2f^2 - (1+4\gamma^2)g^2 - 2\gamma fg\right]\,. \label{eq:dec_g}
 \end{eqnarray}
 
 \noindent In accordance with the continuity relation (4.12), this autonomous system admits an exact first integral representing the conserved conformal energy density $\mathcal{E}_0 \equiv a^4 \varepsilon = \mathrm{const}$:
@@ -454,45 +454,47 @@ To investigate generic initial conditions outside these analytical submanifolds,
 &= 0.288 + 2.1504 = 2.4384\,. \label{eq:e0_num}
 \end{align}
 
-As illustrated in Fig.\ \ref{fig:dynamics}, starting from rest ($f'(0) = g'(0) = 0$) both amplitudes evolve under the conserved conformal energy $\mathcal{E}_0 = 2.4384 > 0$, exhibiting an initial oscillatory swing (passing through $g(3.25) \approx -0.944$ and $f(3.25) \approx -0.579$ at $\eta = 3.25$) followed by nonlinear boost-driven amplification around $\eta \ge 4$, while the energy density redshifts monotonically as $\varepsilon(t) = \mathcal{E}_0 / a(t)^4$ in cosmic time.
+As illustrated in Fig.~\ref{fig:dynamics}, starting from rest ($f'(0)=g'(0)=0$) both amplitudes evolve under the conserved conformal energy $\mathcal{E}_0 = 2.4384 > 0$, exhibiting an initial oscillatory swing (passing through $g(3.25) \approx -0.9370$, $f(3.25) \approx -0.5567$ at $\eta = 3.25$, and $g(3.75) \approx -0.7898$, $f(3.75) \approx -0.0092$ at $\eta = 3.75$) followed by nonlinear boost-driven amplification around $\eta \ge 4$, while the energy density redshifts monotonically as $\varepsilon(t) = \mathcal{E}_0 / a(t)^4$ in cosmic time.
 
-\begin{figure}[h!]
+\begin{figure}[t]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-    width=0.92\columnwidth,
-    height=5.2cm,
+    width=0.95\columnwidth,
+    height=5.6cm,
     xlabel={Conformal time $\eta$},
     ylabel={Gauge field amplitudes},
     xmin=0, xmax=5,
-    ymin=-1.05, ymax=1.40,
+    ymin=-1.05, ymax=1.45,
+    xtick={0,1,2,3,4,5},
+    ytick={-1,0,1},
     grid=major,
-    grid style={dashed, red!30},
+    grid style={dashed, red!25},
     legend pos=north west,
-    legend style={font=\scriptsize, draw=red, text=red},
-    tick label style={font=\scriptsize, text=red},
-    label style={font=\footnotesize, text=red}
+    legend style={font=\footnotesize, draw=red!70!black, fill=white},
+    tick label style={font=\footnotesize},
+    label style={font=\small}
 ]
-\addplot[color=red, thick, smooth] coordinates {
-    (0.0,0.8000) (0.25,0.7689) (0.5,0.6779) (0.75,0.5432) (1.0,0.3944)
-    (1.25,0.2337) (1.5,0.0704) (1.75,-0.0928) (2.0,-0.2556) (2.25,-0.4201)
-    (2.5,-0.5885) (2.75,-0.7484) (3.0,-0.8773) (3.25,-0.9440) (3.5,-0.9153)
-    (3.75,-0.7931) (4.0,-0.6032) (4.25,-0.3999) (4.5,-0.2147) (4.75,-0.0445)
-    (5.0,0.1172)
+\addplot[thick, solid, smooth, red!75!black] coordinates {
+(0.00,0.8000) (0.25,0.7668) (0.50,0.6779) (0.75,0.5471) (1.00,0.3944)
+(1.25,0.2335) (1.50,0.0704) (1.75,-0.0928) (2.00,-0.2556) (2.25,-0.4204)
+(2.50,-0.5885) (2.75,-0.7495) (3.00,-0.8773) (3.25,-0.9370) (3.50,-0.9153)
+(3.75,-0.7898) (4.00,-0.6032) (4.25,-0.4027) (4.50,-0.2147) (4.75,-0.0442)
+(5.00,0.1172)
 };
 \addlegendentry{$g(\eta)$ (rotational)}
 
-\addplot[color=red, thick, dashed, smooth] coordinates {
-    (0.0,0.3500) (0.25,0.3237) (0.5,0.2453) (0.75,0.1353) (1.0,0.0194)
-    (1.25,-0.1004) (1.5,-0.2203) (1.75,-0.3396) (2.0,-0.4569) (2.25,-0.5698)
-    (2.5,-0.6711) (2.75,-0.7354) (3.0,-0.7106) (3.25,-0.5790) (3.5,-0.3298)
-    (3.75,-0.0252) (4.0,0.3156) (4.25,0.6018) (4.5,0.8389) (4.75,1.0507)
-    (5.0,1.2476)
+\addplot[thick, dashed, smooth, red!75!black] coordinates {
+(0.00,0.3500) (0.25,0.3219) (0.50,0.2453) (0.75,0.1376) (1.00,0.0194)
+(1.25,-0.1008) (1.50,-0.2203) (1.75,-0.3391) (2.00,-0.4569) (2.25,-0.5718)
+(2.50,-0.6711) (2.75,-0.7302) (3.00,-0.7106) (3.25,-0.5567) (3.50,-0.3298)
+(3.75,-0.0092) (4.00,0.3156) (4.25,0.5986) (4.50,0.8389) (4.75,1.0510)
+(5.00,1.2476)
 };
 \addlegendentry{$f(\eta)$ (boost)}
 \end{axis}
 \end{tikzpicture}
-\caption{\color{red}Numerical integration (RK4) of Eqs.\ (\ref{eq:dec_f})--(\ref{eq:dec_g}) for $\gamma = \varrho_1/\varrho_2 = 0.5$ ($\varrho_1 = 1.0$, $\varrho_2 = 2.0$) and initial conditions $f(0)=0.35$, $g(0)=0.80$, $f'(0)=g'(0)=0$ (with sample points including $\eta = 3.25$: $g(3.25) \approx -0.944$, $f(3.25) \approx -0.579$). Both rotational $g(\eta)$ (solid red) and boost $f(\eta)$ (dashed red) amplitudes evolve under the conserved conformal energy $\mathcal{E}_0 = 2.4384 \approx 2.44 > 0$, illustrating the initial oscillation followed by non-compact boost growth.}
+\caption{\color{red}Numerical integration (RK4) of Eqs.~(\ref{eq:dec_f})--(\ref{eq:dec_g}) for $\gamma = \rho_1/\rho_2 = 0.5$ ($\rho_1 = 1.0$, $\rho_2 = 2.0$) and initial conditions $f(0)=0.35$, $g(0)=0.80$, $f'(0)=g'(0)=0$ (with sample points including $\eta = 3.25$: $g(3.25) \approx -0.9370$, $f(3.25) \approx -0.5567$, and $\eta = 3.75$: $g(3.75) \approx -0.7898$, $f(3.75) \approx -0.0092$). Both rotational $g(\eta)$ (solid red) and boost $f(\eta)$ (dashed red) amplitudes evolve under the conserved conformal energy $\mathcal{E}_0 = 2.4384 \approx 2.44 > 0$, illustrating the initial oscillation followed by non-compact boost growth.}
 \label{fig:dynamics}
 \end{figure}
 

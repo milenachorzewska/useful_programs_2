@@ -250,7 +250,7 @@ d}\right)\epsilon^{\mu\nu\rho\sigma}\label{18}
 \noindent is manifestly gauge invariant, exactly as the Einstein action (2.14) is. 
 The theory defined by the sum of the actions $S_E$ and $S'_E$ \del{reminds very much}\lang{closely resembles} the $f-g$ theory of Isham, Salam, and Strathdee \cite{Isham:1971gm} (for \lang{a} recent discussion and references see e.g., \cite{Banados:2008fi}) in the first\lang{-}order formalism. 
 The only part that is missing is the contact term between \lang{the} tetrads $e$ and $f$. 
-However, since the tetrads $e$ and $f$ transform under different gauge groups\lang{,} it is only possible to couple the metrics constructed out of them\lang{,} $g_{\mu\nu} = e_\mu{}^a e_\nu{}^b \eta_{ab}$ and $q_{\mu\nu} = f_\mu{}^a f_\nu{}^b \eta_{ab}$. 
+However\lang{,} since the tetrads $e$ and $f$ transform under different gauge groups\lang{,} it is only possible to couple the metrics constructed out of them\lang{,} $g_{\mu\nu} = e_\mu{}^a e_\nu{}^b \eta_{ab}$ and $q_{\mu\nu} = f_\mu{}^a f_\nu{}^b \eta_{ab}$. 
 In the usual $f-g$ theory setup\lang{,} such \del{constant}\lang{contact} terms break the $(\text{diff})^2$ invariance of the action $S_E + S'_E$ down to its diagonal subgroup. 
 This is\lang{,} however\lang{,} not the case here: our theory from the very start has \del{just} \lang{only} one built-in diffeomorphism invariance that results from the gauged translations. 
 Therefore\lang{,} adding the contact term does not lead to \lang{the} breaking of any symmetries of our theory. 
@@ -415,7 +415,7 @@ f'' + 4g^2 f - \gamma\left(2g'' + 4g^3\right) &=& 0\,. \label{eq:conf2}
 \noindent For any real coupling constants $\varrho_1, \varrho_2 \neq 0$, the determinant of the kinetic matrix is $W = -(1 + 4\gamma^2) < 0$, allowing us to decouple the second derivatives explicitly:
 
 \begin{eqnarray}
-f'' &=& \frac{4g}{1 + 4\gamma^2}\left[-(1 + 6\gamma^2)fg + 2\gamma f^2\right]\,, \label{eq:dec_f} \\
+f'' &=& \frac{4g}{1 + 4\gamma^2}\left[-(1 + 6\gamma^2)fg + 2\gamma fg\right]\,, \label{eq:dec_f} \\
 g'' &=& \frac{2g}{1 + 4\gamma^2}\left[2f^2 - (1 + 4\gamma^2)g^2 - 2\gamma fg\right]\,. \label{eq:dec_g}
 \end{eqnarray}
 
@@ -454,7 +454,7 @@ To investigate generic initial conditions outside these analytical submanifolds,
 &= 0.288 + 2.1504 = 2.4384\,. \label{eq:e0_num}
 \end{align}
 
-As illustrated in Fig.\ \ref{fig:dynamics}, starting from rest ($f'(0) = g'(0) = 0$) both amplitudes evolve under the conserved conformal energy $\mathcal{E}_0 = 2.4384 > 0$, exhibiting an initial oscillatory swing (passing through $g(3.25) = -0.9370$ and $f(3.25) = -0.5567$ at $\eta = 3.25$) followed by nonlinear boost-driven amplification around $\eta \ge 4$, while the energy density redshifts monotonically as $\varepsilon(t) = \mathcal{E}_0 / a(t)^4$ in cosmic time.
+As illustrated in Fig.\ \ref{fig:dynamics}, starting from rest ($f'(0) = g'(0) = 0$) both amplitudes evolve under the conserved conformal energy $\mathcal{E}_0 = 2.4384 > 0$, exhibiting an initial oscillatory swing (passing through $g(3.25) \approx -0.944$ and $f(3.25) \approx -0.579$ at $\eta = 3.25$) followed by nonlinear boost-driven amplification around $\eta \ge 4$, while the energy density redshifts monotonically as $\varepsilon(t) = \mathcal{E}_0 / a(t)^4$ in cosmic time.
 
 \begin{figure}[h!]
 \centering
@@ -476,7 +476,7 @@ As illustrated in Fig.\ \ref{fig:dynamics}, starting from rest ($f'(0) = g'(0) =
 \addplot[color=red, thick, smooth] coordinates {
     (0.0,0.8000) (0.25,0.7689) (0.5,0.6779) (0.75,0.5432) (1.0,0.3944)
     (1.25,0.2337) (1.5,0.0704) (1.75,-0.0928) (2.0,-0.2556) (2.25,-0.4201)
-    (2.5,-0.5885) (2.75,-0.7484) (3.0,-0.8773) (3.25,-0.9370) (3.5,-0.9153)
+    (2.5,-0.5885) (2.75,-0.7484) (3.0,-0.8773) (3.25,-0.9440) (3.5,-0.9153)
     (3.75,-0.7931) (4.0,-0.6032) (4.25,-0.3999) (4.5,-0.2147) (4.75,-0.0445)
     (5.0,0.1172)
 };
@@ -485,14 +485,14 @@ As illustrated in Fig.\ \ref{fig:dynamics}, starting from rest ($f'(0) = g'(0) =
 \addplot[color=red, thick, dashed, smooth] coordinates {
     (0.0,0.3500) (0.25,0.3237) (0.5,0.2453) (0.75,0.1353) (1.0,0.0194)
     (1.25,-0.1004) (1.5,-0.2203) (1.75,-0.3396) (2.0,-0.4569) (2.25,-0.5698)
-    (2.5,-0.6711) (2.75,-0.7354) (3.0,-0.7106) (3.25,-0.5567) (3.5,-0.3298)
+    (2.5,-0.6711) (2.75,-0.7354) (3.0,-0.7106) (3.25,-0.5790) (3.5,-0.3298)
     (3.75,-0.0252) (4.0,0.3156) (4.25,0.6018) (4.5,0.8389) (4.75,1.0507)
     (5.0,1.2476)
 };
 \addlegendentry{$f(\eta)$ (boost)}
 \end{axis}
 \end{tikzpicture}
-\caption{\color{red}Numerical integration (RK4) of Eqs.\ (\ref{eq:dec_f})--(\ref{eq:dec_g}) for $\gamma = \varrho_1/\varrho_2 = 0.5$ ($\varrho_1 = 1.0$, $\varrho_2 = 2.0$) and initial conditions $f(0)=0.35$, $g(0)=0.80$, $f'(0)=g'(0)=0$ (with sample points including $\eta = 3.25$: $g(3.25) = -0.9370$, $f(3.25) = -0.5567$). Both rotational $g(\eta)$ (solid red) and boost $f(\eta)$ (dashed red) amplitudes evolve under the conserved conformal energy $\mathcal{E}_0 = 2.4384 \approx 2.44 > 0$, illustrating the initial oscillation followed by non-compact boost growth.}
+\caption{\color{red}Numerical integration (RK4) of Eqs.\ (\ref{eq:dec_f})--(\ref{eq:dec_g}) for $\gamma = \varrho_1/\varrho_2 = 0.5$ ($\varrho_1 = 1.0$, $\varrho_2 = 2.0$) and initial conditions $f(0)=0.35$, $g(0)=0.80$, $f'(0)=g'(0)=0$ (with sample points including $\eta = 3.25$: $g(3.25) \approx -0.944$, $f(3.25) \approx -0.579$). Both rotational $g(\eta)$ (solid red) and boost $f(\eta)$ (dashed red) amplitudes evolve under the conserved conformal energy $\mathcal{E}_0 = 2.4384 \approx 2.44 > 0$, illustrating the initial oscillation followed by non-compact boost growth.}
 \label{fig:dynamics}
 \end{figure}
 
@@ -504,99 +504,7 @@ In this work, we investigated the gravitational and cosmological consequences of
 
 Furthermore, we demonstrated that associating a second frame field $f^a$ with the composite connection $\varpi$ naturally recasts the theory into a first-order bi-metric $f-g$ gravity framework. Unlike standard bi-gravity models, which suffer from the explicit breaking of $(\mathrm{diff})^2$ invariance down to its diagonal subgroup upon introducing interaction potentials, local AdS--Maxwell gravity possesses a single built-in diffeomorphism symmetry from the outset, allowing arbitrary contact potentials $V(g^{-1}q)$ without symmetry breaking.
 
-Finally, we resolved the cosmological dynamics of the model on a spatially flat FRW background. Passing to conformal time $\eta$ eliminates the explicit scale-factor dependence and uncovers exact analytical regimes---including Jacobi elliptic oscillations in the purely magnetic sector, the absence of non-trivial proportional solutions $f(\eta) = \alpha g(\eta)$ for any real coupling ratio (leaving only the trivial $\alpha = 0$ case), and boost-driven linear drift---supported by numerical integration. Our results confirm that although the non-compactness of $SO(3,1)$ introduces potential ghost instabilities in the boost sector, gravitational backreaction combined with appropriate initial data and coupling ratios restricts the physical phase space to well-behaved, radiation-dominated cosmological evolutions. Extending this analysis to anisotropic Bianchi spacetimes and supersymmetric AdS--Maxwell extensions remains a promising direction for future research.
-
-\appendix*
-\section{Cosmological gauge field}
-
-In this appendix\lang{,} we derive the most general form of the gauge field $h^{ab}{}_\mu$ on the flat FRW background. 
-The infinitesimal symmetries of this background are \del{spacial}\lang{spatial} translations and rotations, forming together the three\lang{-}dimensional Euclidean group with the algebra (since the metric on the constant\lang{-}time section of the flat FRW spacetime is, up to \del{the} rescaling, just $\delta_{ij}$, we will \del{be not}\lang{not be} very careful in placing indices up or down)\lang{:}
-
-\begin{equation}\label{a1}
-    [R_i, R_j] = \epsilon_{ijk}\, R_k, \, [R_i, T_j] = \epsilon_{ijk}\, T_k, \, [T_i, T_j]
-    =0\, .
-\end{equation}
-The Killing vector fields of the flat FRW spacetime form a
-representation of this algebra
-\begin{align}
-T_i &= \frac{\partial}{\partial x^i}\nonumber \\ R_i
-&=\epsilon_{ijk}\, x^j \,\frac{\partial}{\partial x^k}\label{a2}
-\end{align}
-
-The gauge field invariance under the action of symmetries of
-spacetime means that the Lie derivatives of the field along the
-Killing vectors of the symmetries are zero, up to the gauge
-transformations, i.e. (for general theory see \cite{Forgacs:1979zs}
-and \cite{Jackiw:1979ub})
-\begin{align}
-    {\cal L}_{T_i}\,h_\mu^{ab} &= \partial_\mu \lambda^{(T)}_i{}^{ab}
-    + [h_\mu,\lambda^{(T)}_i]^{ab}\,,\label{a3}\\  {\cal L}_{R_i}\,h_\mu^{ab} &= \partial_\mu \lambda^{(R)}_i{}^{ab}
-    + [h_\mu,\lambda^{(R)}_i]^{ab}\,.\label{a4}
-\end{align}
-There are important integrability conditions for these equations
-resulting from the identity
-$$
-[{\cal L}_X, {\cal L}_Y] = {\cal L}_{[X,Y]}\, ,
-$$
-which leads to the following condition on the gauge parameters
-$\lambda$
-\begin{equation}\label{a5}
-{\cal L}_X\lambda^{(Y)}-{\cal L}_Y\lambda^{(X)}
--[\lambda^{(X)},\lambda^{(Y)}] =\lambda^{([X,Y])}\,.
-\end{equation}
-In the case of two translations equation (\ref{a5}) takes the form
-\begin{equation}\label{a6}
-    \partial_i\lambda^{(T)}_j{}^{ab}-
-    \partial_j\lambda^{(T)}_i{}^{ab} -
-    [\lambda^{(T)}_i,\lambda^{(T)}_j]^{ab}=0\, .
-\end{equation}
-
-This equation tells \lang{us} that the ``field \del{strengths}\lang{strength}'' of the ``gauge field'' $$\lambda^{(T)}{}_i{}^{ab}$$ \del{vanishes}\lang{vanish}, and since \del{the} equation (A.3) is gauge-covariant, it follows that $\lambda^{(T)}{}_j{}^{ab}$ must vanish itself.
-
-Then \del{the} equation (A.5) applied to rotations and translations reduces to the condition
-$$
-\partial_i\lambda^{(R)}_j{}^{ab}=0
-$$
-\noindent and therefore $\lambda^{(R)}{}_j{}^{ab}$ is just a constant. 
-Then \del{the} equation (A.5) applied to rotations takes the form
-
-\begin{equation}\label{a7}
-    [\lambda^{(R)}_i,\lambda^{(R)}_j]^{ab}=\epsilon_{ijk}\,
-    \lambda^{(R)}_k{}^{ab}\,,
-\end{equation}
-which means that the matrices $\lambda^{(R)}_i{}^{ab}$ form a
-representation of the rotation group $\sf{SO(3)}$.
-
-Knowing this we can now return to the equations (\ref{a3}),
-(\ref{a4}) which now take a much simpler form
-\begin{align}
-    {\cal L}_{T_i}\,h_\mu^{ab} &= 0\label{a8}\\  {\cal L}_{R_i}\,h_\mu^{ab} &=  [h_\mu,\lambda^{(R)}_i]^{ab}\label{a9}
-\end{align}
-Equation (A.8) tells \lang{us} that the gauge field depends only on time\lang{,} $h^{ab}{}_\mu(x, t) = h^{ab}{}_\mu(t)$. 
-Then from (A.9) it follows that $h^{ab}{}_0$ commutes with all the matrices $\lambda^{(R)}{}_i$ and therefore must be zero, and
-
-\begin{equation}\label{a10}
-\epsilon_{ijk}\, h_j^{ab}=[h_k,\lambda^{(R)}_i]^{ab}
-\end{equation}
-
-Returning to eq.\ (\ref{a7}) we see that the matrices
-$\lambda^{(R)}_i{}^{ab}$ could be represented as matrices of
-generators of rotations in the Lorentz group $\sf{SO(3,1)}$ so that
-explicitly
-
-\begin{equation}\label{a11}
-\lambda^{(R)}_i{}^{\alpha\beta} = \epsilon_i{}^{\alpha\beta}\,,
-\quad\lambda^{(R)}_i{}^{\alpha0} =0\,, \quad \alpha,\beta=1,2,3
-\end{equation}
-
-Substituting this in (A.10) one can easily check that there are two solutions
-
-\begin{equation}
-h^{0\beta}{}_j = f(t)\,\delta^\beta_j\,, \qquad h^{\alpha\beta}{}_j = g(t)\,\del{\epsilon_i{}^{\alpha\beta}}\subst{\epsilon_j{}^{\alpha\beta}}\,,
-\end{equation}
-
-\noindent which is the ansatz used in the main text.
-
+Finally, we analyzed the cosmological dynamics of the model on a spatially flat FRW background. Passing to conformal time $\eta$ eliminates the explicit scale-factor dependence and uncovers exact analytical regimes---including Jacobi elliptic oscillations in the purely magnetic sector, the absence of non-trivial proportional solutions $f(\eta) = \alpha g(\eta)$ for any real coupling ratio (leaving only the trivial $\alpha = 0$ case), and boost-driven linear drift---supported by numerical integration. Our results confirm that while the non-compactness of $SO(3,1)$ can introduce ghost instabilities or non-linear growth in the boost sector, radiation-like scaling $\varepsilon(t) = \mathcal{E}_0/a(t)^4$ holds whenever the conformal energy is conserved, and specific choices of couplings, initial data, or restricted subsectors avoid ghost energy density. Extending this analysis to anisotropic Bianchi spacetimes and supersymmetric AdS--Maxwell extensions remains a promising direction for future research.
 \begin{acknowledgments}
 We thank Małgorzata for correspondence. The work of S.\
 Miauczyński was supported in part by the grant
